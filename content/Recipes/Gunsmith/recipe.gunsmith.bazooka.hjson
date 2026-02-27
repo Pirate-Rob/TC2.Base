@@ -1,5 +1,5 @@
 ﻿{
-	$version: "0.1.64.1"
+	$version: "0.1.70.0"
 	name: "Bazooka"
 	desc:
 		'''
@@ -8,49 +8,247 @@
 		'''
 	tips: []
 	
-	requirements:
+	stages:
 	[
 		{
-			type: resource
-			material: wood
-			amount: 5.000
-			group: 0
+			name: "Barrel"
+			
+			type: part
+			flags: part, important
+			tags: frame, barrel, metal, container, rounded
+			// Damage type used for discarding leftover resources.
+			discard_damage_type: none
+			
+			ratio: 0.000
+			mass_base: 0.000
+			
+			options:
+			[
+				{
+					name: "Bent"
+					
+					type: undefined
+					flags: none
+					
+					requirements:
+					[
+						{
+							type: resource
+							material: steel.plate
+							amount: 5.000
+							snapping: 0.250
+							falloff: 0.969
+							loss: 0.714
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: resource
+							material: steel.frames
+							amount: 4.000
+							loss: 0.247
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: work
+							work: bending
+							amount: 460.000
+							amount_min: 400.000
+							difficulty: 12
+							snapping: 40.000
+							falloff: 0.980
+							loss: 0.200
+							ratio: 0.227
+							group: 0
+							flags: simultaneous, conditional
+						}
+						{
+							type: work
+							work: hammering
+							amount: 300.000
+							amount_min: 400.000
+							difficulty: 8
+							snapping: 20.000
+							falloff: 0.980
+							loss: 0.200
+							ratio: 0.227
+							group: 0
+							flags: simultaneous, conditional
+						}
+					]
+				}
+			]
 		}
 		{
-			type: resource
-			material: steel.ingot
-			amount: 9.000
-			group: 0
+			name: "Grip"
+			
+			type: part
+			flags: part
+			tags: grip, rod
+			// Damage type used for discarding leftover resources.
+			discard_damage_type: none
+			
+			ratio: 0.000
+			mass_base: 0.000
+			
+			options:
+			[
+				{
+					name: "Carved"
+					
+					type: undefined
+					flags: none
+					
+					requirements:
+					[
+						{
+							type: resource
+							material: wood
+							amount: 0.500
+							loss: 0.502
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: work
+							work: woodcarving
+							amount: 90.000
+							amount_min: 160.000
+							difficulty: 6
+							snapping: 30.000
+							ratio: 0.471
+							group: 0
+							flags: conditional
+						}
+					]
+				}
+			]
 		}
 		{
-			type: resource
-			material: machine_parts
-			amount: 10.000
-			group: 0
+			name: "Shoulder Pad"
+			
+			type: part
+			flags: part
+			tags: grip, frame, flat
+			// Damage type used for discarding leftover resources.
+			discard_damage_type: none
+			
+			ratio: 0.000
+			mass_base: 0.000
+			
+			options:
+			[
+				{
+					name: "Leather"
+					
+					type: undefined
+					flags: none
+					
+					requirements:
+					[
+						{
+							type: resource
+							material: leather
+							amount: 5.000
+							snapping: 0.750
+							falloff: 0.950
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: resource
+							material: wood
+							amount: 1.000
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: work
+							work: tailoring
+							amount: 100.000
+							amount_min: 125.000
+							difficulty: 7
+							snapping: 5.000
+							falloff: 0.960
+							group: 0
+							flags: simultaneous, conditional
+						}
+						{
+							type: work
+							work: woodcarving
+							amount: 140.000
+							amount_min: 260.000
+							difficulty: 6
+							group: 0
+							flags: simultaneous, conditional
+						}
+						{
+							type: resource
+							material: glue
+							amount: 2.500
+							loss: 0.204
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: work
+							work: gluing
+							amount: 60.000
+							amount_min: 40.000
+							difficulty: 0
+							ratio: 0.227
+							group: 0
+							flags: conditional
+						}
+					]
+				}
+			]
 		}
 		{
-			type: work
-			work: smithing
-			amount: 400.000
-			difficulty: 4
-			group: 0
-			flags: conditional
-		}
-		{
-			type: work
-			work: woodworking
-			amount: 150.000
-			difficulty: 3
-			group: 0
-			flags: conditional
-		}
-		{
-			type: work
-			work: assembling
-			amount: 150.000
-			difficulty: 4
-			group: 0
-			flags: conditional
+			name: "Firining Mechanism"
+			
+			type: undefined
+			flags: part
+			tags: grip, mechanism, functional, machinery
+			// Damage type used for discarding leftover resources.
+			discard_damage_type: none
+			
+			ratio: 0.000
+			mass_base: 0.000
+			
+			options:
+			[
+				{
+					name: "Mechanical"
+					
+					type: undefined
+					flags: none
+					
+					requirements:
+					[
+						{
+							type: resource
+							material: machine_parts
+							amount: 5.000
+							snapping: 0.500
+							falloff: 0.970
+							group: 0
+							flags: prerequisite
+						}
+						{
+							type: work
+							work: assembling
+							amount: 160.000
+							amount_min: 120.000
+							difficulty: 8
+							ratio: 0.243
+							group: 0
+							flags: conditional
+						}
+					]
+				}
+			]
 		}
 	]
 	
@@ -61,11 +259,12 @@
 			prefab: bazooka
 			amount: 1.000
 			group: 0
+			flags: primary
 		}
 	]
 	
 	type: workshop
-	flags: blueprintable, disabled, wip
+	flags: blueprintable, wip
 	tags: workbench, manual, crafting, complex, medium, weapon, gun, blacksmithing, assembling, metalworking, engineering, military, construction
 	hints: none
 	connotations: none
